@@ -134,6 +134,16 @@
     setTimeout(() => { if (!form.hidden) nameIn.focus({ preventScroll: true }); }, 600);
   }));
 
+  // top seal: letters around the circle, read right to left; click glides down to the testimonials
+  document.querySelectorAll('[data-seal]').forEach(ring => {
+    const chars = [...ring.dataset.seal];
+    ring.innerHTML = chars.map((c, i) => `<span style="--a:${(-360 * i / chars.length).toFixed(2)}deg">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  });
+  document.querySelectorAll('a[href="#recs"]').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    document.getElementById('recs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
   // testimonial videos: load on first click, play inline, only one at a time
   document.querySelectorAll('.rec-play').forEach(btn => btn.addEventListener('click', () => {
     const card = btn.closest('.rec');
