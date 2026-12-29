@@ -58,3 +58,10 @@
     dm: function (d) { return dm.format(d); },
   };
 })();
+
+// People who signed up on madrich.html (the guide page without testimonials) return there from the logo.
+(function () {
+  try {
+    if (localStorage.getItem('home') === 'madrich') document.querySelectorAll('a.brand[href="./"]').forEach(a => { a.href = 'madrich'; });
+  } catch (_) {}
+})();
