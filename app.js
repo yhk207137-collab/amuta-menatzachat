@@ -119,7 +119,7 @@
       });
       // Name, email and phone fill in the consult booking form on the next pages.
       try { localStorage.setItem('signedUp', name); localStorage.setItem('signedUpEmail', email); localStorage.setItem('signedUpPhone', phone.value || ''); } catch (_) {}
-      location.assign('thank-you.html');
+      location.assign(form.dataset.next || 'thank-you.html');
     } catch (err) {
       fail('משהו השתבש בשליחה. נסו שוב בעוד רגע, או שלחו לי הודעה בוואטסאפ: 050-4167903');
     } finally {
